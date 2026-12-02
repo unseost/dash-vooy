@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="모아">
+<meta name="theme-color" content="#fff5f7">
+<title>모아 · 콘텐츠 팀</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#fff5f7;color:#4a3a40;min-height:100vh;padding-bottom:86px}
+.wrap{max-width:720px;margin:0 auto;padding:12px}
+.hero{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 3px 12px #ffb0c455;margin-bottom:12px}
+.hero .top{display:flex;justify-content:space-between;align-items:center}
+.hero h1{font-size:20px}.hero p{font-size:12px;color:#9a8288;margin-top:2px}
+.pill{background:#ffe3ed;color:#d6477a;font-size:11px;font-weight:700;border-radius:12px;padding:4px 10px}
+.hero .stats{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.stat{flex:1;min-width:70px;background:#fff5f7;border-radius:14px;padding:8px 4px;text-align:center}
+.stat b{display:block;font-size:18px;color:#d6477a}.stat span{font-size:10px;color:#9a8288}
+.tabs{display:flex;background:#fff;border-radius:16px;padding:5px;margin-bottom:12px;box-shadow:0 2px 8px #ffb0c42e}
+.tabs button{flex:1;border:0;background:none;font-size:13px;padding:8px 0;color:#9a8288;font-family:inherit;font-weight:700;border-radius:12px;cursor:pointer}
+.tabs button.on{background:#ffd9e7;color:#d6477a}
+.view{display:none}.view.on{display:block}
+.card{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #ffb0c42e}
+.card h3{font-size:15px;color:#d6477a;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{font-weight:400;color:#9a8288;font-size:11px}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.m8{background:#fff5f7;border-radius:16px;padding:10px;text-align:center;cursor:pointer;border:2px solid transparent}
+.m8.on{border-color:#ff8fb3}
+.m8 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#ffe3ed}
+.m8 .n{font-size:13px;font-weight:800;margin-top:6px}
+.m8 .r{font-size:11px;color:#9a8288}
+.m8 .s{font-size:10px;margin-top:3px;color:#d6477a}
+.row{display:flex;gap:6px}
+input,textarea{border:2px solid #ffd9e7;border-radius:12px;padding:10px 12px;font-size:14px;background:#fffafc;color:#4a3a40;font-family:inherit;outline:none;min-width:0}
+input:focus,textarea:focus{border-color:#ff9cbc}
+input.g{flex:1}
+button{border:0;border-radius:12px;background:#ff8fb3;color:#fff;padding:9px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+button.s{background:#ffe3ed;color:#d6477a;padding:4px 10px;font-size:12px}
+.job{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px dashed #ffd9e7}
+.job img{width:54px;height:54px;border-radius:14px;object-fit:cover;background:#ffe3ed;flex:none}
+.job .b{flex:1;min-width:0}
+.job .who{font-size:12px;color:#d6477a;font-weight:800}
+.job .what{font-size:14px;margin-top:2px}
+.job .meta{font-size:11px;color:#9a8288;margin-top:4px}
+.job .act{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.act button{padding:4px 10px;font-size:11px}
+.st{font-size:10px;font-weight:700;border-radius:9px;padding:2px 8px}
+.st0{background:#eee0f5;color:#9a8288}.st1{background:#fff2d8;color:#c77c0a}.st2{background:#e3f8ec;color:#1f9d5c}
+.saybox{background:#fff0f5;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.5;margin-top:6px;white-space:pre-line}
+.fed{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #ffd9e7;font-size:13px}
+.fed img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:#ffe3ed}
+.empty{text-align:center;font-size:13px;color:#9a8288;padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #ffd9e7;display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:#9a8288;font-size:11px;padding:4px 0;border-radius:10px}
+nav button .ic{display:block;font-size:20px}
+nav button.on{color:#d6477a;background:#fff0f5}
+.note{font-size:11px;color:#9a8288;text-align:center;line-height:1.6;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="top"><div><h1>🐰 모아 · 콘텐츠 팀</h1><p id="tagline">기획부터 발행까지, 모아가 챙겨요</p></div><div class="pill">부지런 모드</div></div>
+    <div class="stats"><div class="stat"><b id="s1">0</b><span>오늘 할 일</span></div><div class="stat"><b id="s2">0</b><span>진행중</span></div><div class="stat"><b id="s3">0</b><span>완료</span></div><div class="stat"><b id="s4">0</b><span>피드백</span></div></div>
+  </div>
+  <div class="tabs"><button class="on" data-v="team">팀</button><button data-v="today">오늘의 일</button><button data-v="report">보고</button></div>
+
+  <section class="view on" id="v-team">
+    <div class="card"><h3>모아 팀원 <small>눌러서 대화해요</small></h3><div class="crew" id="crew"></div></div>
+    <div class="card"><h3>팀원 말풍선</h3><div id="talk" class="saybox">팀원을 눌러 보세요.</div></div>
+  </section>
+
+  <section class="view" id="v-today">
+    <div class="card"><h3>새 일 맡기기</h3>
+      <div class="row"><input type="text" id="in-what" class="g" placeholder="무슨 일인가요? 예: 상품 소개 쇼츠 문구 5개">
+      <button data-act="add">추가</button></div>
+      <div class="row" style="margin-top:8px"><select id="in-who" style="flex:1"></select>
+      <select id="in-due" style="flex:1"><option value="0">오늘</option><option value="1">내일</option><option value="2">이번 주</option></select></div>
+      <style>.row select{flex:1;border:2px solid #ffd9e7;border-radius:12px;padding:10px;font-size:13px;background:#fff;font-family:inherit;color:#4a3a40;outline:none}</style>
+    </div>
+    <div class="card"><h3>진행 중 <small id="cnt"></small></h3><div id="jobs"></div></div>
+  </section>
+
+  <section class="view" id="v-report">
+    <div class="card"><h3>데일리 보고</h3>
+      <div class="row"><input type="text" id="in-kpi" class="g" placeholder="오늘 성과 숫자 (예: 조회수, 팔로워)"><button data-act="kpi">기록</button></div>
+      <div id="kpi-log" style="margin-top:8px"></div></div>
+    <div class="card"><h3>팀원 피드백</h3><div id="feed"></div></div>
+  </section>
+  <div class="note">모아 팀원은 규칙에 따라 답하는 화면이에요. 실제 AI가 일을 대신 끝내는 건 아니에요.<br>입력한 내용은 이 기기 브라우저에만 저장돼요.</div>
+</div>
+
+<nav><button class="on" data-v="team"><span class="ic">🐰</span>팀</button><button data-v="v-today"><span class="ic">📋</span>오늘의 일</button><button data-v="v-report"><span class="ic">📈</span>보고</button></nav>
+
+<script>
+// ===== 여기서 바꾸세요: 팀원, 말풍선, 답변 성격 =====
+var TEAM=[
+ {img:"moa-1.jpg",name:"모아",role:"총괄",lines:["오늘 일정 정리해 둘게요!","우선순위부터 정해요.","다들 확인 감사해요 ♡"],fb:["오늘은 문의가 많았어요. 내일 답변 문구를 준비해 두면 좋겠어요.","일정이 몰리지 않게 소요 시간을 적어 두면 좋아요."]},
+ {img:"moa-2.jpg",name:"쫑이",role:"집필",lines:["문구는 제가 쓸게요 ✍️","다른 말투로 하나 더 써 봐요.","제안 주시면 바로 반영해요."],fb:["이번 주 문구는 반응이 좋았어요. 다음 주도 이 방향으로 가면 좋겠어요.","글의 길이가 길어졌어요. 첫 문장을 짧게 다듬으면 더 읽기 쉬워요."]},
+ {img:"moa-3.jpg",name:"콩이",role:"디자인",lines:["그림은 제가 맡아요 📸","어떤 느낌 좋아요?","초안 만들어 볼게요."],fb:["이미지 반응이 좋았어요. 같은 색감으로 시리즈를 이어가면 좋겠어요."]},
+ {img:"moa-4.jpg",name:"포포",role:"소통",lines:["댓글·문의 제가 볼게요 ✉️","정중하게 답해 드릴게요.","자주 묻는 질문을 모아 둘게요."],fb:["자주 묻는 질문이 반복돼요. 답변 양식을 하나 만들어 두면 편해요."]},
+ {img:"moa-5.jpg",name:"댕댕",role:"분석",lines:["숫자는 제가 봐요 🔍","무엇이 더 나았는지 비교해 볼게요.","결과는 보고에 적어 둘게요."],fb:["게시 시간대를 바꿔 올려 보면 반응이 달라질 수 있어요. 두 번씩 나눠 시도해 보세요."]},
+ {img:"moa-6.jpg",name:"꾸리",role:"트렌드",lines:["요즘 이야기 찾아 올게요 🔭","새로운 소재 있으면 알려 주세요!","다음 주제 추천해 드려요."],fb:["요즘 이 키워드가 자주 보여요. 다음 글에 한 번 다뤄 보면 좋겠어요."]}
+];
+var SUG={집필:["첫 문장 2개 비교","제목 3안","해시태그 5개"],디자인:["썸네일 초안","색 2종 비교"],소통:["문의 답변 초안","FAQ 3개"],분석:["지난 성과 정리","A/B 비교"],트렌드:["키워드 5개","소재 3안"],총괄:["일정 정리","주간 회고"]};
+// ====================================================
+
+function $ (s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})
+}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+var JOBS=load("moa-jobs",[]),KPI=load("moa-kpi",[]),FB=load("moa-fb",[]);
+var STAT=["할 일","진행중","완료"];
+
+function renderCrew(){
+  $("#crew").innerHTML=TEAM.map(function(m,i){return '<div class="m8" data-act="talk" data-i="'+i+'"><img src="'+m.img+'" alt=""><div class="n">'+esc(m.name)+'</div><div class="r">'+esc(m.role)+'</div><div class="s">말걸어 보기 ♡</div></div>'}).join("");
+  $("#in-who").innerHTML=TEAM.map(function(m,i){return '<option value="'+i+'">'+esc(m.name)+' · '+esc(m.role)+'</option>'}).join("");
+}
+function renderJobs(){
+  var open_=JOBS.filter(function(j){return j.st<2});
+  $("#cnt").textContent=JOBS.length+"건 중 "+open_.length+"건 남음";
+  $("#jobs").innerHTML=JOBS.length?JOBS.map(function(j,i){
+    return '<div class="job"><img src="'+TEAM[j.who].img+'"><div class="b"><div class="who">'+esc(TEAM[j.who].name)+' · '+esc(TEAM[j.who].role)+'</div><div class="what">'+esc(j.what)+'</div><div class="meta">['+(j.due===0?"오늘":j.due===1?"내일":"이번 주")+'] <span class="st st'+j.st+'">'+STAT[j.st]+'</span></div><div class="act"><button class="s" data-act="next" data-i="'+i+'">'+(j.st===0?"시작":j.st===1?"완료":"")+'</button><button class="s" data-act="sug" data-i="'+i+'">제안 받기</button><button class="s" data-act="del" data-i="'+i+'">삭제</button></div>'+(j.say?'<div class="saybox">'+esc(j.say)+'</div>':'')+'</div></div>'}).join(""):'<div class="empty">맡긴 일이 없어요. 위에서 추가해 보세요.</div>';
+  $("#s1").textContent=JOBS.filter(function(j){return j.st===0&&j.due===0}).length;
+  $("#s2").textContent=JOBS.filter(function(j){return j.st===1}).length;
+  $("#s3").textContent=JOBS.filter(function(j){return j.st===2}).length;
+}
+function renderKpi(){
+  $("#kpi-log").innerHTML=KPI.length?KPI.map(function(k,i){return '<div class="fed"><img src="'+TEAM[0].img+'"><div><b style="font-size:12px;color:#d6477a">'+esc(k.d)+'</b><div>'+esc(k.v)+'</div></div></div>'}).join(""):'<div class="empty">아직 기록이 없어요.</div>';
+  $("#s4").textContent=FB.length;
+}
+function renderFb(){
+  $("#feed").innerHTML=FB.length?FB.map(function(f,i){return '<div class="fed"><img src="'+f.img+'"><div><b style="font-size:12px;color:#d6477a">'+esc(f.name)+'</b><div>'+esc(f.text)+'</div></div></div>'}).join(""):'<div class="empty">일을 끝내면 팀원 피드백이 쌓여요.</div>';
+}
+function todayStr(){var d=new Date();return (d.getMonth()+1)+"/"+d.getDate()}
+
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-act],[data-v]");if(!t)return;
+  if(t.hasAttribute("data-v")){
+    var v=t.getAttribute("data-v");
+    document.querySelectorAll("[data-v]").forEach(function(b){b.classList.toggle("on",b===t)});
+    document.querySelectorAll(".view").forEach(function(x){x.classList.remove("on")});
+    $("#v-"+v.replace("v-","")).classList.add("on");return;
+  }
+  var a=t.getAttribute("data-act"),i=+t.getAttribute("data-i");
+  if(a==="talk"){$("#talk").textContent=TEAM[i].name+": "+TEAM[i].lines[Math.floor(Math.random()*TEAM[i].lines.length)];return}
+  if(a==="add"){var w=$("#in-what").value.trim();if(!w)return;JOBS.unshift({what:w,who:+$("#in-who").value,due:+$("#in-due").value,st:0,say:""});$("#in-what").value="";renderJobs();return}
+  if(a==="next"){var j=JOBS[i];j.st=Math.min(2,j.st+1);
+    if(j.st===2){var m=TEAM[j.who];FB.unshift({name:m.name,img:m.img,text:m.fb[Math.floor(Math.random()*m.fb.length)]});FB=FB.slice(0,20)}
+    renderJobs();renderFb();return}
+  if(a==="sug"){var j=JOBS[i],m=TEAM[j.who],s=SUG[m.role]||SUG.총괄;j.say=m.name+" 제안: 이런 걸 먼저 해 보면 좋아요! 1) "+s[0]+" 2) "+(s[1]||"")+(s[2]?" 3) "+s[2]:"");renderJobs();return}
+  if(a==="del"){JOBS.splice(i,1);renderJobs();return}
+  if(a==="kpi"){var v=$("#in-kpi").value.trim();if(!v)return;KPI.unshift({d:todayStr(),v:v});KPI=KPI.slice(0,30);$("#in-kpi").value="";renderKpi();return}
+});
+renderCrew();renderJobs();renderKpi();renderFb();
+</script>
+</body>
+</html>
